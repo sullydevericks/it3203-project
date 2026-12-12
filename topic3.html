@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Benefits, limits, and security of progressive web apps, with a comparison to websites and native apps.">
+  <title>Web App Basics | Security and limits</title>
+  <!-- One shared stylesheet for the whole site -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Site header and main menu (identical on every page) -->
+  <header id="site-header">
+    <p class="site-name">Web App Basics</p>
+    <nav aria-label="Main menu">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="topic1.html">How PWAs work</a></li>
+        <li><a href="topic2.html">Building a PWA</a></li>
+        <li><a href="topic3.html" aria-current="page">Security and limits</a></li>
+        <li><a href="concepts.html">Key concepts</a></li>
+        <li><a href="quiz.html">Quiz</a></li>
+        <li><a href="references.html">References</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Page content -->
+  <main>
+
+    <h1>Benefits, limits, and security</h1>
+
+    <p class="intro">
+      A PWA is a website with extra powers. Those powers explain why teams choose
+      PWAs, where PWAs fall short of native apps, and why a developer must treat
+      security as part of the design. This page covers each of the three in turn.
+    </p>
+
+    <!-- Section 1: benefits -->
+    <h2>Why teams choose PWAs</h2>
+    <p>
+      The web.dev course on PWAs describes the trade-off in two words. Apps built
+      for one platform offer the most capability. Web apps offer the most reach.
+      A PWA sits between the two.
+    </p>
+    <ul>
+      <li><strong>One codebase.</strong> The same site runs on phones, tablets, and desktops, so there is no separate Android, iOS, and Windows version to build.</li>
+      <li><strong>No store required.</strong> Visitors open a link. The browser can then offer to install the app.</li>
+      <li><strong>Easy updates.</strong> The developer changes the files on the server. Users get the new version without downloading an update from a store.</li>
+      <li><strong>Linkable.</strong> Every screen has a web address, so people can share it and search engines can find it.</li>
+    </ul>
+
+    <!-- Section 2: comparison table -->
+    <h2>Website, PWA, and native app compared</h2>
+    <p>
+      The table shows how the three approaches differ on the points that matter
+      most when choosing one.
+    </p>
+
+    <div class="table-wrap" tabindex="0">
+    <table>
+      <caption>Three ways to deliver an app</caption>
+      <thead>
+        <tr>
+          <th scope="col">Feature</th>
+          <th scope="col">Regular website</th>
+          <th scope="col">PWA</th>
+          <th scope="col">Native app</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Installs on the device</td>
+          <td>No, only a bookmark</td>
+          <td>Yes, from the browser</td>
+          <td>Yes, usually from an app store</td>
+        </tr>
+        <tr>
+          <td>Works offline</td>
+          <td>Usually not</td>
+          <td>Yes, with a service worker</td>
+          <td>Yes, depending on the app</td>
+        </tr>
+        <tr>
+          <td>How people get it</td>
+          <td>A link</td>
+          <td>A link, then an install prompt</td>
+          <td>An app store listing</td>
+        </tr>
+        <tr>
+          <td>Code to maintain</td>
+          <td>One codebase</td>
+          <td>One codebase</td>
+          <td>One codebase per platform</td>
+        </tr>
+        <tr>
+          <td>Access to device features</td>
+          <td>Limited to browser features</td>
+          <td>More browser features, but support varies</td>
+          <td>The widest access</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+
+    <!-- Section 3: limits -->
+    <h2>Limits of PWAs</h2>
+    <ul>
+      <li><strong>Browser support varies.</strong> Installing and offline use work in most modern browsers, but some features, such as background sync, are missing in others. A developer checks a support table such as Can I use before relying on a feature.</li>
+      <li><strong>Users may not know.</strong> web.dev lists awareness as a challenge. A visitor has to realize that a website can be installed, so the site often needs its own install button or hint.</li>
+      <li><strong>Less device access.</strong> A native app can reach more of the phone than a browser allows.</li>
+      <li><strong>Offline is a design choice.</strong> The app has to decide which files to save and when to replace them, as the caching strategies on the Building a PWA page show.</li>
+    </ul>
+
+    <!-- Section 4: security -->
+    <h2>Security</h2>
+    <p>
+      A service worker sits between the page and the network and can answer any
+      request the page makes. That power is why browsers set strict rules for it.
+    </p>
+
+    <h3>Rules the browser enforces</h3>
+    <ul>
+      <li><strong>HTTPS only.</strong> MDN explains that a connection over plain HTTP can be tampered with by an attacker, and that this would be worse if the attacker could reach these powerful features. Only <code>localhost</code> is exempt, for testing.</li>
+      <li><strong>Same origin.</strong> The Chromium security FAQ states that a service worker must run in the same origin as the page that registers it. A script on another site cannot be installed as a worker for your site.</li>
+      <li><strong>Limited scope.</strong> A worker controls only the pages inside its scope, which is based on the address of its file. The W3C specification defines this scope as part of each registration.</li>
+    </ul>
+
+    <h3>What a developer adds</h3>
+    <ul>
+      <li><strong>Narrow scope.</strong> Register the worker for only the part of the site that needs it.</li>
+      <li><strong>Strict Content Security Policy.</strong> web.dev recommends a CSP so that only trusted scripts run. This limits cross-site scripting, which is the usual way an attacker would reach a service worker.</li>
+      <li><strong>No private data in shared caches.</strong> Saving a signed-in user's data for offline use keeps it on the device. Clear it when the user signs out.</li>
+      <li><strong>Untrusted files stay untrusted.</strong> Never serve a file uploaded by a user as JavaScript from your own origin.</li>
+    </ul>
+
+    <p>
+      The first sample below registers a worker for one folder only. The second is
+      a header that allows scripts only from the site's own origin.
+    </p>
+
+<pre><code>// Register the worker for the /app/ folder only
+navigator.serviceWorker.register('/sw.js', { scope: '/app/' });</code></pre>
+
+<pre><code>Content-Security-Policy: script-src 'self'</code></pre>
+
+    <!-- Section 5: when a PWA fits -->
+    <h2>When a PWA fits</h2>
+    <p>
+      A PWA suits content sites, shops, dashboards, and tools that need to reach
+      many devices with a small team. A native app is the better choice when the
+      product depends on deep hardware access or must be listed in an app store.
+      Many projects start as a PWA and add a native app only if a real need
+      appears.
+    </p>
+
+  </main>
+
+  <!-- Footer: class project note with link to the class website -->
+  <footer>
+    <p>
+      This site is a class project for IT 3203.
+      Visit the <a href="https://ksuweb.github.io/IT3203/">class website</a>.
+    </p>
+  </footer>
+
+</body>
+</html>

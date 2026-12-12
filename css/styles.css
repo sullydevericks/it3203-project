@@ -649,3 +649,223 @@ footer a:hover {
 nav a[aria-current="page"] {
   color: #ffffff;
 }
+/* ===== 10. Responsive design (Milestone 3) =====
+   Approach: the styles above are the desktop layout. The rules below adapt it
+   for smaller screens with media queries at three widths:
+     900px  tablets and small laptops
+     600px  phones
+     340px  very small phones
+   Every query uses max-width, so each smaller size builds on the one before it. */
+
+
+/* --- Fixes for every screen size --- */
+
+/* Long web addresses may break onto a new line instead of pushing the page wider */
+main a,
+footer a {
+  overflow-wrap: anywhere;
+}
+
+/* Wide tables scroll sideways inside their own box, so the page itself never does.
+   The wrapper is a div placed around each table in the HTML. */
+.table-wrap {
+  margin: 16px 0;
+  overflow-x: auto;
+}
+
+.table-wrap table {
+  min-width: 480px;
+  margin: 0;
+}
+
+/* Concept cards: min() lets one card shrink to fit a screen narrower than 280px */
+.concept-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+}
+
+
+/* --- Tablets and small laptops: 900px and below --- */
+@media (max-width: 900px) {
+
+  body {
+    font-size: 18px;
+  }
+
+  #site-header {
+    padding: 16px 20px;
+  }
+
+  /* Larger tap targets: at least 44px tall, as touch guidelines recommend */
+  nav a {
+    padding: 11px 14px;
+  }
+
+  main {
+    padding: 20px;
+  }
+
+  h1 {
+    font-size: 1.8rem;
+  }
+}
+
+
+/* --- Phones: 600px and below --- */
+@media (max-width: 600px) {
+
+  body {
+    font-size: 17px;
+  }
+
+  #site-header {
+    padding: 14px 16px;
+  }
+
+  /* Menu: two equal columns of full-width buttons instead of a ragged row */
+  nav ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  nav a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 6px 10px;
+    text-align: center;
+  }
+
+  /* Page layout: use the whole screen width, with no side borders */
+  main {
+    padding: 16px;
+    border-left: none;
+    border-right: none;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  h2 {
+    margin-top: 28px;
+    font-size: 1.3rem;
+  }
+
+  .intro {
+    padding: 12px 14px;
+  }
+
+  .card {
+    padding: 14px 16px;
+  }
+
+  /* Images keep their shape and shrink with the screen (max-width: 100%, height: auto) */
+  figure {
+    margin: 16px 0;
+    padding: 8px;
+  }
+
+  /* Tells phone users that a wide table scrolls sideways */
+  .table-wrap::before {
+    content: "Swipe sideways to see every column.";
+    display: block;
+    padding-bottom: 6px;
+    font-size: 0.85rem;
+    font-style: italic;
+  }
+
+  th,
+  td {
+    padding: 8px 10px;
+    font-size: 0.95rem;
+  }
+
+  pre {
+    padding: 10px;
+    font-size: 0.8rem;
+  }
+
+  footer {
+    padding: 14px 16px;
+  }
+
+  /* Quiz page */
+  .quiz-intro {
+    padding: 12px 14px;
+  }
+
+  .quiz-timer {
+    padding: 8px 12px;
+  }
+
+  .question {
+    padding: 14px 14px 10px;
+  }
+
+  /* Whole answer row is a 44px tap target, with a larger checkbox or radio button */
+  .option {
+    min-height: 44px;
+    padding: 10px;
+    align-items: center;
+  }
+
+  .option input {
+    width: 1.4em;
+    height: 1.4em;
+    margin: 0;
+  }
+
+  /* Text boxes fill the row. 16px text stops phones from zooming in on focus */
+  .answer-input {
+    display: block;
+    width: 100%;
+    margin: 8px 0 0;
+    padding: 10px;
+    font-size: 16px;
+    box-sizing: border-box;
+  }
+
+  /* Buttons stack and fill the row so they are easy to hit with a thumb */
+  .form-buttons {
+    flex-direction: column;
+  }
+
+  .btn {
+    width: 100%;
+    min-height: 48px;
+    box-sizing: border-box;
+    text-align: center;
+  }
+
+  .results {
+    padding: 12px;
+  }
+
+  .result-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .points {
+    margin-left: 0;
+  }
+}
+
+
+/* --- Very small phones: 340px and below --- */
+@media (max-width: 340px) {
+
+  /* Menu: one column so longer names never get cramped on the narrowest screens */
+  nav ul {
+    grid-template-columns: 1fr;
+  }
+
+  .site-name {
+    font-size: 1.3rem;
+  }
+
+  .result-stats {
+    grid-template-columns: 1fr;
+  }
+}
